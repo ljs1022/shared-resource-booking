@@ -3,11 +3,16 @@
 use App\Http\Controllers\AuthSessionController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\ResourceCalendarController;
+use App\Http\Controllers\ResourceSettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/', [AuthSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthSessionController::class, 'store'])->middleware('throttle:10,1')->name('login.store');
+});
+
+Route::middleware(['auth', 'can:manage-resources'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::resource('resources', ResourceSettingsController::class)->only(['index', 'create', 'store', 'edit', 'update']);
 });
 
 Route::middleware('auth')->group(function (): void {
