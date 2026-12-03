@@ -7,7 +7,7 @@ use App\Models\User;
 
 class ReservationPolicy
 {
-    public function cancel(User $user, Reservation $reservation): bool
+    public function manage(User $user, Reservation $reservation): bool
     {
         return $user->id === $reservation->user_id;
     }

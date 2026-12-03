@@ -30,15 +30,21 @@
                     <p class="muted">{{ $start->format('Y-m-d H:i') }}–{{ $endTime }} · 台北時間</p>
                     <p>{{ $label }}</p>
                 </div>
-                @if ($reservation->canBeCancelled($now))
-                    <form method="post" action="{{ route('reservations.cancel', $reservation) }}">
-                        @csrf
-                        @method('PATCH')
-                        <button class="secondary" type="submit"
-                            aria-label="取消 {{ $reservation->resource->name }} {{ $start->format('Y-m-d H:i') }} 的預約">
-                            取消預約
-                        </button>
-                    </form>
+                @if ($reservation->canBeChanged($now))
+                    <div class="booking-actions">
+                        <a class="secondary action-link" href="{{ route('reservations.edit', $reservation) }}"
+                            aria-label="改期 {{ $reservation->resource->name }} {{ $start->format('Y-m-d H:i') }} 的預約">
+                            改期
+                        </a>
+                        <form method="post" action="{{ route('reservations.cancel', $reservation) }}">
+                            @csrf
+                            @method('PATCH')
+                            <button class="secondary" type="submit"
+                                aria-label="取消 {{ $reservation->resource->name }} {{ $start->format('Y-m-d H:i') }} 的預約">
+                                取消預約
+                            </button>
+                        </form>
+                    </div>
                 @endif
             </li>
         @empty

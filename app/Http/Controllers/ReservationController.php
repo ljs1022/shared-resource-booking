@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreReservationRequest;
+use App\Http\Requests\ReservationTimeRequest;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Services\CancelReservationService;
 use App\Services\CreateReservationService;
+use App\Services\RescheduleReservationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
@@ -27,7 +28,7 @@ class ReservationController extends Controller
     }
 
     public function store(
-        StoreReservationRequest $request,
+        ReservationTimeRequest $request,
         Resource $resource,
         CreateReservationService $createReservation,
     ): RedirectResponse {
@@ -44,6 +45,25 @@ class ReservationController extends Controller
         }
 
         return $calendar->with('status', '預約成功。');
+    }
+
+    public function update(
+        ReservationTimeRequest $request,
+        Reservation $reservation,
+        RescheduleReservationService $rescheduleReservation,
+    ): RedirectResponse {
+        [$start, $end] = $request->selectedTimes();
+
+        try {
+            $rescheduleReservation->handle($request->user(), $reservation, $start, $end);
+        } catch (ValidationException $exception) {
+            return redirect()->route('reservations.edit', [
+                'reservation' => $reservation,
+                'date' => $request->validated('date'),
+            ])->withErrors($exception->errors());
+        }
+
+        return redirect()->route('reservations.index')->with('status', '改期成功。');
     }
 
     public function cancel(

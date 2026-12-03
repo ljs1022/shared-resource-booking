@@ -35,7 +35,16 @@ input, select, button {
 }
 input, select { color: inherit; background: #fff; }
 button { cursor: pointer; color: #fff; background: #175e4d; border-color: #175e4d; font-weight: 600; }
-button.secondary { color: #175e4d; background: #fff; border-color: #aebfb7; }
+button.secondary, .action-link { color: #175e4d; background: #fff; border-color: #aebfb7; }
+.action-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.65rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid #aebfb7;
+    border-radius: 0.45rem;
+    font-weight: 600;
+}
 button:disabled { cursor: default; opacity: 0.55; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
     outline: 2px solid #174b9b;
@@ -59,6 +68,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .slot small { font-weight: 500; }
 .slot.available { color: #155342; background: #e3f2e9; }
+.slot.current { color: #173454; background: #e8f1fa; border: 1px solid #173454; }
 .slot.booked { color: #fff; background: #173454; border-color: #173454; }
 .slot.closed {
     color: #26323a;
