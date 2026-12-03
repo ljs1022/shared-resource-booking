@@ -33,6 +33,11 @@ class Resource extends Model
         return $this->hasMany(Reservation::class);
     }
 
+    public function blocks(): HasMany
+    {
+        return $this->hasMany(ResourceBlock::class);
+    }
+
     public function isOpenForSlot(CarbonImmutable $start): bool
     {
         $local = $start->setTimezone(self::TIMEZONE);

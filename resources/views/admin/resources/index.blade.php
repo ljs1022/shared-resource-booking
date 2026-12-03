@@ -21,7 +21,10 @@
                         · {{ $resource->max_duration_minutes ? "單筆最多 {$resource->max_duration_minutes} 分鐘" : '單筆預約無時長上限' }}
                     </p>
                 </div>
-                <a class="action-link" href="{{ route('admin.resources.edit', $resource) }}">編輯設定</a>
+                <div class="booking-actions">
+                    <a class="action-link" href="{{ route('admin.resources.edit', $resource) }}">編輯設定</a>
+                    <a class="action-link" href="{{ route('admin.resources.blocks.create', $resource) }}">臨時停用</a>
+                </div>
             </li>
         @empty
             <li class="panel">目前沒有資源。</li>

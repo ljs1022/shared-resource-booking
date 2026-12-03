@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $labels = ['available' => '可預約', 'booked' => '已預約', 'closed' => '未開放', 'past' => '已過時間', 'current' => '原預約'];
+        $labels = ['available' => '可預約', 'booked' => '已預約', 'closed' => '未開放', 'past' => '已過時間', 'current' => '原預約', 'blocked' => '臨時停用'];
     @endphp
     <h1>{{ $reservation ? '改期' : '資源日曆' }}</h1>
     @if ($errors->any())

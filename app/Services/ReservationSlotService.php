@@ -55,10 +55,15 @@ class ReservationSlotService
 
         $occupied = $resource->slotAllocations()->whereIn('starts_at', $slots);
         if ($rescheduling !== null) {
-            $occupied->where('reservation_id', '<>', $rescheduling->id);
+            $occupied->where(fn ($query) => $query->whereNull('reservation_id')
+                ->orWhere('reservation_id', '<>', $rescheduling->id));
         }
 
-        if ($occupied->exists()) {
+        $allocations = $occupied->pluck('resource_block_id');
+        if ($allocations->contains(fn ($id): bool => $id !== null)) {
+            throw ValidationException::withMessages(['selection' => '所選範圍包含臨時停用的時段。']);
+        }
+        if ($allocations->isNotEmpty()) {
             throw ValidationException::withMessages(['selection' => '所選時段已被預約。']);
         }
 
