@@ -70,7 +70,7 @@ class ConcurrentReservationTest extends TestCase
             echo "ready\n";
             fflush(STDOUT);
             try {
-                $app->make(App\Services\CreateReservation::class)->handle(
+                $app->make(App\Services\CreateReservationService::class)->handle(
                     $user, $resource, Carbon\CarbonImmutable::parse($argv[3]), Carbon\CarbonImmutable::parse($argv[4]),
                 );
                 echo "created\n";

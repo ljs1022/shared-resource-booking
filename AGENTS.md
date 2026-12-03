@@ -13,6 +13,7 @@
 
 - 優先遵循 Laravel 官方慣例。
 - 複雜商業邏輯才引入 Service Layer。
+- `App\Services` 下的 Service 類別使用 `Service` 後綴。
 - Controller 負責 HTTP 請求與回應；涉及多步驟交易、資源鎖定或資料一致性的操作，依需求拆成單一用途的 Service。簡單查詢可直接使用 Eloquent。
 - 避免過度設計及不必要的抽象。
 - 優先使用 Eloquent，避免不必要的 DB::table() 及 ::query()。

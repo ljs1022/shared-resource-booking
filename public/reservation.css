@@ -57,9 +57,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .slot small { font-weight: 500; }
 .slot.available { color: #155342; background: #e3f2e9; }
-.slot.booked { color: #83411e; background: #faeadb; }
-.slot.closed, .slot.past { color: #485653; background: #edf0ef; }
-.slot[aria-pressed="true"] { outline: 2px solid #174b9b; outline-offset: -2px; }
+.slot.booked { color: #fff; background: #173454; border-color: #173454; }
+.slot.closed {
+    color: #26323a;
+    background: repeating-linear-gradient(135deg, #f5f6f7 0 7px, #e2e6e9 7px 14px);
+    border: 1px dashed #55636e;
+}
+.slot.past { color: #485653; background: #edf0ef; }
+.slot[aria-pressed="true"] {
+    outline: 2px solid #174b9b;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px #fff;
+}
 .slot[aria-pressed="true"]:focus-visible { outline-offset: 1px; }
 .message { padding: 0.55rem 0.75rem; border-radius: 0.45rem; margin-bottom: 0.75rem; }
 .message.error { color: #812629; background: #fbe8e8; }

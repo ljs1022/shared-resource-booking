@@ -11,7 +11,7 @@
 
 ## 案例二：建立預約的交易邊界
 
-- **AI 提案**：由 Controller 處理請求與回應，將鎖定資源、重新檢查時段及寫入占用格集中在 `CreateReservation`。
+- **AI 提案**：由 Controller 處理請求與回應，將鎖定資源、重新檢查時段及寫入占用格集中在 `CreateReservationService`。
 - **開發者決策**：確認建立預約適合拆成 Service，並要求把 Controller 與 Service 的分工原則寫入 `AGENTS.md`，供後續 AI 任務沿用。
 - **設計取捨**：同一資源的寫入依序取得資源鎖，並用「資源＋開始時間」的唯一約束保護時段占用。即使時段互不重疊，同一資源的建立操作仍需依序執行。
 - **驗證方式**：以 [MySQL 併發測試](../tests/Feature/ConcurrentReservationTest.php) 讓兩個獨立連線送出部分重疊的預約，檢查只有一筆成功，且資料庫只保留成功預約的占用格。
