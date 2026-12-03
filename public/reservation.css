@@ -85,6 +85,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .message { padding: 0.55rem 0.75rem; border-radius: 0.45rem; margin-bottom: 0.75rem; }
 .message.error { color: #812629; background: #fbe8e8; }
 .message.success { color: #155342; background: #e3f2e9; }
+.message.preview { color: #26323a; background: #e8f1fa; border: 1px solid #71889c; }
+.opening-period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.8rem;
+    border: 1px solid #dce5e0;
+    border-radius: 0.45rem;
+}
+.opening-period input { width: 7.25rem; }
 .reservation-list { display: grid; gap: 0.75rem; list-style: none; padding: 0; }
 .reservation-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
 

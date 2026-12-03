@@ -16,6 +16,8 @@ class Resource extends Model
 
     public const SLOTS_PER_DAY = 48;
 
+    public const TYPES = ['meeting_room' => '會議室', 'equipment' => '設備', 'other' => '其他'];
+
     public function openingHours(): HasMany
     {
         return $this->hasMany(ResourceOpeningHour::class);
@@ -24,6 +26,11 @@ class Resource extends Model
     public function slotAllocations(): HasMany
     {
         return $this->hasMany(ResourceSlotAllocation::class);
+    }
+
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class);
     }
 
     public function isOpenForSlot(CarbonImmutable $start): bool

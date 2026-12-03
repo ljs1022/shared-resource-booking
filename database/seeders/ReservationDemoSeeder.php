@@ -17,16 +17,24 @@ class ReservationDemoSeeder extends Seeder
             'password' => 'local-reservation-demo',
         ]);
 
+        $admin = User::firstOrNew(['email' => 'admin@example.test'], [
+            'name' => '範例管理員',
+            'password' => 'local-admin-demo',
+        ]);
+        $admin->is_admin = true;
+        $admin->save();
+
         $resource = Resource::firstOrCreate(['name' => '三樓 A 會議室'], [
             'type' => 'meeting_room',
             'max_duration_minutes' => 120,
         ]);
 
-        foreach (range(1, 7) as $weekday) {
-            $resource->openingHours()->firstOrCreate(
-                ['weekday' => $weekday, 'opens_at' => '09:00:00'],
-                ['closes_at' => '18:00:00'],
-            );
+        if ($resource->wasRecentlyCreated) {
+            foreach (range(1, 7) as $weekday) {
+                $resource->openingHours()->create([
+                    'weekday' => $weekday, 'opens_at' => '09:00:00', 'closes_at' => '18:00:00',
+                ]);
+            }
         }
     }
 }
