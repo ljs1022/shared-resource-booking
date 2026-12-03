@@ -2,7 +2,7 @@
 
 這是一個 Laravel 後端面試專案，目標是讓使用者預約會議室、印表機等共享資源。核心驗收案例是多人同時預約同一資源的重疊時段時，系統只接受一筆。
 
-目前已建立開發環境，預約功能與線上展示仍在規劃。
+目前可在本機登入、查詢單日 48 格日曆，並預約一段連續時段。改期、取消、臨時停用與線上展示待後續實作。
 
 ## 本機啟動
 
@@ -15,10 +15,13 @@ docker compose run --rm --no-deps app composer install --no-interaction --prefer
 docker compose run --rm --no-deps app php artisan key:generate
 docker compose up -d --wait db
 docker compose run --rm app php artisan migrate
+docker compose run --rm app php artisan db:seed --class=ReservationDemoSeeder
 docker compose up -d app
 ```
 
 從 Windows 瀏覽器開啟 [http://localhost:8000](http://localhost:8000)。如果連接埠已被使用，在本機 `.env` 加上 `APP_PORT=8001`，再執行 `docker compose up -d app`。
+
+本機範例帳號為 `demo@example.test`，密碼為 `local-reservation-demo`。登入後可選三樓 A 會議室與日期，在日曆點一格選 30 分鐘，或再點一格選連續區間。按下「確認預約」後，日曆會更新該日期的預約狀態。
 
 上述指令適用於首次初始化。如果已有 `.env` 與應用程式金鑰，保留原有設定。停止服務可執行 `docker compose down`。
 
@@ -33,7 +36,7 @@ docker compose -p reservations-test run --rm app php artisan test
 docker compose -p reservations-test down
 ```
 
-GitHub Actions 使用同一份 Compose 設定，啟動 MySQL、執行遷移並跑測試。
+GitHub Actions 使用同一份 Compose 設定，啟動 MySQL、執行遷移並跑測試。併發測試使用兩個獨立程序與 MySQL 連線，送出部分重疊的預約並檢查資料庫只留下成功預約的時段。
 
 ## 專案文件
 
