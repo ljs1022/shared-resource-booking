@@ -49,7 +49,8 @@ class ResourceCalendarController extends Controller
             $occupied = $resource->slotAllocations()
                 ->where('starts_at', '>=', $day->utc()->toDateTimeString())
                 ->where('starts_at', '<', $day->addDay()->utc()->toDateTimeString())
-                ->get(['starts_at', 'reservation_id'])->keyBy(fn ($allocation): string => $allocation->starts_at->toDateTimeString());
+                ->get(['starts_at', 'reservation_id', 'resource_block_id'])
+                ->keyBy(fn ($allocation): string => $allocation->starts_at->toDateTimeString());
 
             for ($index = 0; $index < Resource::SLOTS_PER_DAY; $index++) {
                 $start = $day->addMinutes($index * Resource::SLOT_MINUTES);
@@ -61,6 +62,7 @@ class ResourceCalendarController extends Controller
                     'start' => $start->format('H:i'),
                     'end' => $end->isSameDay($day) ? $end->format('H:i') : '24:00',
                     'status' => match (true) {
+                        $allocation?->resource_block_id !== null => 'blocked',
                         $allocation !== null && ! $ownSlot => 'booked',
                         $start <= $now => 'past',
                         ! $resource->isOpenForSlot($start) => 'closed',

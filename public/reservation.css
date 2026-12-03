@@ -26,14 +26,14 @@ main.container { padding-block: 2rem; }
 .stack { display: grid; gap: 0.9rem; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: end; margin-bottom: 1rem; }
 label { display: grid; gap: 0.3rem; font-weight: 600; }
-input, select, button {
+input, select, textarea, button {
     font: inherit;
     min-height: 2.65rem;
     padding: 0.45rem 0.75rem;
     border: 1px solid #aebfb7;
     border-radius: 0.45rem;
 }
-input, select { color: inherit; background: #fff; }
+input, select, textarea { color: inherit; background: #fff; }
 button { cursor: pointer; color: #fff; background: #175e4d; border-color: #175e4d; font-weight: 600; }
 button.secondary, .action-link { color: #175e4d; background: #fff; border-color: #aebfb7; }
 .action-link {
@@ -46,7 +46,7 @@ button.secondary, .action-link { color: #175e4d; background: #fff; border-color:
     font-weight: 600;
 }
 button:disabled { cursor: default; opacity: 0.55; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 2px solid #174b9b;
     outline-offset: 2px;
 }
@@ -70,6 +70,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .slot.available { color: #155342; background: #e3f2e9; }
 .slot.current { color: #173454; background: #e8f1fa; border: 1px solid #173454; }
 .slot.booked { color: #fff; background: #173454; border-color: #173454; }
+.slot.blocked {
+    color: #421e0f;
+    background: repeating-linear-gradient(45deg, #fff6e8 0 6px, #f2dcc5 6px 12px);
+    border: 3px double #683c29;
+    padding: calc(0.45rem - 2px) calc(0.55rem - 2px);
+}
 .slot.closed {
     color: #26323a;
     background: repeating-linear-gradient(135deg, #f5f6f7 0 7px, #e2e6e9 7px 14px);
@@ -98,6 +104,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     border-radius: 0.45rem;
 }
 .opening-period input { width: 7.25rem; }
+.block-preview, .block-list { margin-block: 1rem; }
+.preview-reservations { margin: 0; }
 .reservation-list { display: grid; gap: 0.75rem; list-style: none; padding: 0; }
 .reservation-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
 

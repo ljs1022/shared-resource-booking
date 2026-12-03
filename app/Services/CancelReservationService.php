@@ -27,11 +27,7 @@ class CancelReservationService
                 ]);
             }
 
-            $reservation->status = Reservation::STATUS_CANCELLED;
-            $reservation->cancelled_at = $now->utc();
-            $reservation->cancelled_by = $user->id;
-            $reservation->cancellation_reason = 'user_cancelled';
-            $reservation->save();
+            $reservation->recordCancellation($user, $now, Reservation::CANCELLED_BY_USER);
 
             $resource->slotAllocations()->where('reservation_id', $reservation->id)->delete();
         }, 3);

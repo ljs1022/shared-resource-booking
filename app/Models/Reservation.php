@@ -14,6 +14,10 @@ class Reservation extends Model
 
     public const STATUS_CANCELLED = 'cancelled';
 
+    public const CANCELLED_BY_USER = 'user_cancelled';
+
+    public const CANCELLED_BY_BLOCK = 'resource_blocked';
+
     public function resource(): BelongsTo
     {
         return $this->belongsTo(Resource::class);
@@ -22,6 +26,20 @@ class Reservation extends Model
     public function canBeChanged(CarbonInterface $now): bool
     {
         return $this->status === self::STATUS_CONFIRMED && $this->starts_at > $now;
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function recordCancellation(User $actor, CarbonInterface $time, string $reason): void
+    {
+        $this->status = self::STATUS_CANCELLED;
+        $this->cancelled_at = $time->copy()->utc();
+        $this->cancelled_by = $actor->id;
+        $this->cancellation_reason = $reason;
+        $this->save();
     }
 
     protected function casts(): array

@@ -1,22 +1,28 @@
+x-laravel: &laravel
+  build: .
+  working_dir: /app
+  volumes:
+    - .:/app
+  environment:
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_PORT: 3306
+    DB_DATABASE: reservations
+    DB_USERNAME: reservations
+    DB_PASSWORD: reservations
+  depends_on:
+    db:
+      condition: service_healthy
+
 services:
   app:
-    build: .
-    working_dir: /app
-    volumes:
-      - .:/app
+    <<: *laravel
     ports:
       - "127.0.0.1:${APP_PORT:-8000}:8000"
-    environment:
-      DB_CONNECTION: mysql
-      DB_HOST: db
-      DB_PORT: 3306
-      DB_DATABASE: reservations
-      DB_USERNAME: reservations
-      DB_PASSWORD: reservations
-    depends_on:
-      db:
-        condition: service_healthy
     command: php artisan serve --host=0.0.0.0 --port=8000
+  queue:
+    <<: *laravel
+    command: php artisan queue:work --sleep=2 --tries=3 --timeout=30
   db:
     image: mysql:8.4
     environment:

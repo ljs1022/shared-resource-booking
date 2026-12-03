@@ -14,6 +14,7 @@
                 <nav class="header-nav" aria-label="主要導覽">
                     <a href="{{ route('calendar') }}" @if (request()->routeIs('calendar')) aria-current="page" @endif>資源日曆</a>
                     <a href="{{ route('reservations.index') }}" @if (request()->routeIs('reservations.index')) aria-current="page" @endif>我的預約</a>
+                    <a href="{{ route('notifications.index') }}" @if (request()->routeIs('notifications.index')) aria-current="page" @endif>通知</a>
                     @can('manage-resources')
                         <a href="{{ route('admin.resources.index') }}" @if (request()->routeIs('admin.resources.*')) aria-current="page" @endif>資源管理</a>
                     @endcan

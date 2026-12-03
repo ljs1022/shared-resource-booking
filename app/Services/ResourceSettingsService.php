@@ -5,8 +5,7 @@ namespace App\Services;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\ResourceOpeningHour;
-use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Support\Facades\Crypt;
+use App\Support\PreviewConfirmation;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 
@@ -31,17 +30,18 @@ class ResourceSettingsService
             $currentHours = $resource->openingHours->map->only(['weekday', 'opens_at', 'closes_at'])->all();
             $affected = $currentHours === $hours ? [] : $this->affectedReservations($resource, $hours);
 
-            $digest = hash('sha256', json_encode([
+            $preview = [
+                'resource-settings',
                 $resource->id,
                 $resource->only(['name', 'type', 'max_duration_minutes']),
                 $currentHours,
                 $attributes,
                 $hours,
                 $affected,
-            ], JSON_THROW_ON_ERROR));
+            ];
 
-            if (! $this->matchesConfirmation($confirmation, $digest)) {
-                return ['affected' => count($affected), 'confirmation' => Crypt::encryptString($digest)];
+            if (! PreviewConfirmation::matches($confirmation, $preview)) {
+                return ['affected' => count($affected), 'confirmation' => PreviewConfirmation::issue($preview)];
             }
 
             $resource->update($attributes);
@@ -52,19 +52,6 @@ class ResourceSettingsService
 
             return null;
         }, 3);
-    }
-
-    private function matchesConfirmation(?string $confirmation, string $digest): bool
-    {
-        if ($confirmation === null) {
-            return false;
-        }
-
-        try {
-            return hash_equals($digest, Crypt::decryptString($confirmation));
-        } catch (DecryptException) {
-            return false;
-        }
     }
 
     /** @return list<int> */

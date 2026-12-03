@@ -8,6 +8,7 @@ const confirm = form.querySelector('[type=submit]');
 const maxDuration = Number(form.dataset.maxDuration);
 const reasons = {
     booked: '所選時段已被預約。',
+    blocked: '所選範圍包含臨時停用的時段。',
     closed: '所選範圍包含未開放的時段。',
     past: '所選時段已開始。',
 };
