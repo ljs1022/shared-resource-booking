@@ -1,0 +1,19 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose build app
+      - run: docker compose run --rm --no-deps app composer install --no-interaction --prefer-dist
+      - run: docker compose run --rm --no-deps app php artisan key:generate
+      - run: docker compose up -d --wait db
+      - run: docker compose run --rm app php artisan migrate --force
+      - run: docker compose run --rm app php artisan test
