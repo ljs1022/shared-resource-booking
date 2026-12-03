@@ -1,7 +1,17 @@
 <?php
 
+use App\Http\Controllers\AuthSessionController;
+use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\ResourceCalendarController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('guest')->group(function (): void {
+    Route::get('/', [AuthSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthSessionController::class, 'store'])->middleware('throttle:10,1')->name('login.store');
+});
+
+Route::middleware('auth')->group(function (): void {
+    Route::get('/calendar', [ResourceCalendarController::class, 'index'])->name('calendar');
+    Route::post('/resources/{resource}/reservations', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::post('/logout', [AuthSessionController::class, 'destroy'])->name('logout');
 });
