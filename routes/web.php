@@ -14,6 +14,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/calendar', [ResourceCalendarController::class, 'index'])->name('calendar');
     Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
     Route::post('/resources/{resource}/reservations', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::get('/reservations/{reservation}/edit', [ResourceCalendarController::class, 'edit'])->name('reservations.edit');
+    Route::patch('/reservations/{reservation}', [ReservationController::class, 'update'])->name('reservations.update');
     Route::patch('/reservations/{reservation}/cancel', [ReservationController::class, 'cancel'])->name('reservations.cancel');
     Route::post('/logout', [AuthSessionController::class, 'destroy'])->name('logout');
 });

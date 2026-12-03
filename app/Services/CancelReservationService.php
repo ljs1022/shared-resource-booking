@@ -14,14 +14,14 @@ class CancelReservationService
 {
     public function handle(User $user, Reservation $reservation): void
     {
-        Gate::forUser($user)->authorize('cancel', $reservation);
+        Gate::forUser($user)->authorize('manage', $reservation);
 
         DB::transaction(function () use ($user, $reservation): void {
             $resource = Resource::lockForUpdate()->findOrFail($reservation->resource_id);
             $reservation = $user->reservations()->lockForUpdate()->findOrFail($reservation->id);
             $now = Date::now();
 
-            if (! $reservation->canBeCancelled($now)) {
+            if (! $reservation->canBeChanged($now)) {
                 throw ValidationException::withMessages([
                     'reservation' => '只能取消尚未開始且仍有效的預約。',
                 ]);

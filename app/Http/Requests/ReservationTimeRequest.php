@@ -6,7 +6,7 @@ use App\Models\Resource;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreReservationRequest extends FormRequest
+class ReservationTimeRequest extends FormRequest
 {
     public function rules(): array
     {

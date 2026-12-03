@@ -21,7 +21,7 @@ function updateSelection() {
     const last = Math.max(anchor, endpoint ?? anchor);
     const selected = hasSelection ? slots.slice(first, last + 1) : [];
     const minutes = selected.length * 30;
-    const unavailable = selected.find((slot) => slot.dataset.state !== 'available');
+    const unavailable = selected.find((slot) => reasons[slot.dataset.state]);
     let reason = unavailable ? reasons[unavailable.dataset.state] : '';
 
     if (!reason && maxDuration && minutes > maxDuration) {

@@ -19,7 +19,7 @@ class Reservation extends Model
         return $this->belongsTo(Resource::class);
     }
 
-    public function canBeCancelled(CarbonInterface $now): bool
+    public function canBeChanged(CarbonInterface $now): bool
     {
         return $this->status === self::STATUS_CONFIRMED && $this->starts_at > $now;
     }
