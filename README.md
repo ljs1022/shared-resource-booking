@@ -48,6 +48,8 @@ GitHub Actions 使用同一份 Compose 設定，啟動 MySQL、執行遷移並�
 
 ## 專案文件
 
+- [正式環境 Docker 與驗收](docs/deployment.md)
+
 - [需求與驗收案例](docs/requirements.md)
 - [AI 協作規範](AGENTS.md)
 - [AI 協作紀錄](docs/ai-workflow.md)
